@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Alexis Martín Gómez - Java Backend Developer y Salesforce Developer. Portfolio profesional con experiencia, habilidades y proyectos.">
+    <title>Alexis Martín Gómez | Portfolio</title>
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style id="app-style">
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #2563eb;
+            --accent-orange: #f59e0b;
+            --light-bg: #ffffff;
+            --light-text: #1f2937;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #4c51bf;
+        }
+
+        .toggle-checkbox:checked+.toggle-label {
+            background-color: #4c51bf;
+        }
+
+        .hamburger-menu {
+            display: none;
+        }
+
+        .section-divider {
+            height: 4px;
+            width: 60px;
+            background: var(--accent-orange);
+            margin: 0.5rem 0 2rem;
+        }
+
+        .tech-card {
+            transition: all 0.3s ease;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -39px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            border: 3px solid white;
+            z-index: 1;
+        }
+
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            left: -30px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background-color: #e5e7eb;
+            z-index: 0;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                width: 100%;
+                background-color: white;
+                padding: 1rem;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+                z-index: 20;
+                box-sizing: border-box;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger-menu {
+                display: block;
+            }
+
+            .timeline-item::before {
+                left: -29px;
+            }
+
+            .timeline-item::after {
+                left: -20px;
+            }
+        }
+
+        .loader {
+            border-top-color: var(--primary-blue);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .toast {
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="light bg-white text-gray-800">
+    <!-- Header/Navbar -->
+    <header class="navbar sticky top-0 bg-white shadow-md z-10 px-4 py-3">
+        <div class="container mx-auto flex flex-wrap justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-xl md:text-2xl font-bold text-blue-700">Alexis Martín Gómez</h1>
+            </div>
+
+            <button class="hamburger-menu p-2 focus:outline-none md:hidden" id="hamburger-button">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+
+            <nav class="nav-links md:flex items-center space-x-4 md:space-x-6">
+                <a href="#perfil" class="text-gray-700 hover:text-blue-600">Perfil</a>
+                <a href="#tecnologias" class="text-gray-700 hover:text-blue-600">Tecnologías</a>
+                <a href="#experiencia" class="text-gray-700 hover:text-blue-600">Experiencia</a>
+                <a href="#educacion" class="text-gray-700 hover:text-blue-600">Educación</a>
+                <a href="#proyectos" class="text-gray-700 hover:text-blue-600">Proyectos</a>
+                <a href="#contacto" class="text-gray-700 hover:text-blue-600">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-12 bg-gradient-to-r from-blue-50 to-blue-100 dark:from-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-8 md:mb-0" data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-blue-700 dark:text-blue-400">Java Backend
+                        Developer / Salesforce Developer</h2>
+                    <div class="flex flex-col space-y-3 text-gray-700 dark:text-gray-300">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt w-6 text-blue-600 dark:text-blue-400"></i>
+                            <span>Argentina</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone-alt w-6 text-blue-600 dark:text-blue-400"></i>
+                            <a href="tel:+542323676496" class="hover:text-blue-600 dark:hover:text-blue-400">+54 2323
+                                676496</a>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope w-6 text-blue-600 dark:text-blue-400"></i>
+                            <a href="mailto:alexisgomezgnb@gmail.com"
+                                class="hover:text-blue-600 dark:hover:text-blue-400">alexisgomezgnb@gmail.com</a>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-linkedin w-6 text-blue-600 dark:text-blue-400"></i>
+                            <a href="https://www.linkedin.com/in/alexismartingomez" target="_blank"
+                                class="hover:text-blue-600 dark:hover:text-blue-400">linkedin.com/in/alexismartingomez</a>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <a href="#contacto"
+                            class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300">Contactar</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
+                    <img src="https://cdn.pixabay.com/photo/2020/07/08/04/12/work-5382501_1280.jpg"
+                        alt="Developer workspace" class="rounded-lg shadow-lg max-w-full h-auto"
+                        style="max-height: 350px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="perfil" class="py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">PERFIL PROFESIONAL</h2>
+            <div class="section-divider mx-auto"></div>
+            <div class="max-w-3xl mx-auto" data-aos="fade-up">
+                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                    Desarrollador Backend Junior con fuerte orientación a Java y Spring, y sólida experiencia previa
+                    como Salesforce Administrator y Developer, participando en implementaciones reales para empresas
+                    nacionales e internacionales. Cuento con experiencia en integraciones entre sistemas (APIs
+                    REST/SOAP), automatización de procesos, modelado de lógica de negocio y trabajo con entornos
+                    productivos.
+                </p>
+                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
+                    Mi background como Técnico Aeronáutico me aporta una mirada analítica, rigurosa y orientada a
+                    sistemas críticos, documentación técnica y estándares de calidad. Actualmente en formación continua
+                    en desarrollo backend con Java, bases de datos y arquitectura de aplicaciones.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="tecnologias" class="py-16 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">TECNOLOGÍAS</h2>
+            <div class="section-divider mx-auto"></div>
+
+            <div class="mt-10">
+                <h3 class="text-xl font-semibold mb-4 text-blue-600 dark:text-blue-400">Backend & Desarrollo</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" data-aos="fade-up">
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fab fa-java text-4xl mb-3 text-blue-600"></i>
+                        <h4 class="font-medium">Java</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">POO, fundamentos</p>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-leaf text-4xl mb-3 text-green-500"></i>
+                        <h4 class="font-medium">Spring Boot</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">en formación</p>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-exchange-alt text-4xl mb-3 text-indigo-500"></i>
+                        <h4 class="font-medium">APIs REST / SOAP</h4>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-key text-4xl mb-3 text-yellow-500"></i>
+                        <h4 class="font-medium">JWT</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">conceptos</p>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-database text-4xl mb-3 text-blue-500"></i>
+                        <h4 class="font-medium">SQL</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">PostgreSQL / MySQL</p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-semibold mb-4 mt-10 text-blue-600 dark:text-blue-400">Salesforce</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" data-aos="fade-up"
+                    data-aos-delay="100">
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-cloud text-4xl mb-3 text-blue-400"></i>
+                        <h4 class="font-medium">Salesforce Admin</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Certificado</p>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-code text-4xl mb-3 text-purple-500"></i>
+                        <h4 class="font-medium">Apex</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">básico</p>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-project-diagram text-4xl mb-3 text-orange-500"></i>
+                        <h4 class="font-medium">Flows</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">automatizaciones</p>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-table text-4xl mb-3 text-green-600"></i>
+                        <h4 class="font-medium">Record Types</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Price Books</p>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-headset text-4xl mb-3 text-blue-500"></i>
+                        <h4 class="font-medium">Service Cloud</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Automotive Cloud</p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-semibold mb-4 mt-10 text-blue-600 dark:text-blue-400">DevOps & Herramientas</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" data-aos="fade-up"
+                    data-aos-delay="200">
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fab fa-git-alt text-4xl mb-3 text-red-500"></i>
+                        <h4 class="font-medium">Git / GitHub</h4>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fab fa-microsoft text-4xl mb-3 text-blue-600"></i>
+                        <h4 class="font-medium">Azure DevOps</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">CI/CD</p>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-paper-plane text-4xl mb-3 text-orange-500"></i>
+                        <h4 class="font-medium">Postman</h4>
+                    </div>
+                    <div
+                        class="tech-card p-4 rounded-lg shadow-md flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-tasks text-4xl mb-3 text-blue-500"></i>
+                        <h4 class="font-medium">Scrum</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Metodologías Ágiles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experiencia" class="py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">EXPERIENCIA PROFESIONAL</h2>
+            <div class="section-divider mx-auto"></div>
+
+            <div class="max-w-4xl mx-auto mt-10 relative">
+                <div class="border-l-2 border-gray-200 dark:border-gray-700 ml-6 md:ml-9 pl-8 md:pl-12">
+                    <!-- Experience 1 -->
+                    <div class="timeline-item relative mb-12" data-aos="fade-up">
+                        <h3 class="text-xl font-semibold text-blue-700 dark:text-blue-400">Salesforce Administrator /
+                            Developer</h3>
+                        <div class="flex items-center mb-2 text-gray-600 dark:text-gray-400">
+                            <i class="fas fa-building mr-2"></i>
+                            <span class="font-medium">SenGo</span>
+                            <span class="mx-2">|</span>
+                            <i class="far fa-calendar-alt mr-2"></i>
+                            <span>2024 – Presente</span>
+                        </div>
+                        <ul class="list-disc ml-5 text-gray-700 dark:text-gray-300 space-y-1">
+                            <li>Implementación y configuración de soluciones Salesforce para clientes nacionales e
+                                internacionales.</li>
+                            <li>Diseño de automatizaciones mediante Flows y reglas de validación.</li>
+                            <li>Configuración de objetos, record types y modelos de datos.</li>
+                            <li>Integración de Salesforce con sistemas externos (SAP, Magento) mediante APIs REST y
+                                SOAP.</li>
+                            <li>Participación en proyectos ágiles (Scrum).</li>
+                            <li>Soporte y mejora continua de entornos productivos.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Experience 2 -->
+                    <div class="timeline-item relative mb-12" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="text-xl font-semibold text-blue-700 dark:text-blue-400">Técnico Aeronáutico –
+                            Aviónica</h3>
+                        <div class="flex items-center mb-2 text-gray-600 dark:text-gray-400">
+                            <i class="fas fa-building mr-2"></i>
+                            <span class="font-medium">Aviem Aeronáutica S.R.L.</span>
+                            <span class="mx-2">|</span>
+                            <i class="far fa-calendar-alt mr-2"></i>
+                            <span>2021 – 2024</span>
+                        </div>
+                        <ul class="list-disc ml-5 text-gray-700 dark:text-gray-300 space-y-1">
+                            <li>Fabricación e instalación de sistemas de aviónica e instrumentación.</li>
+                            <li>Interpretación de manuales técnicos y documentación compleja.</li>
+                            <li>Trabajo con sistemas eléctricos, electrónicos y de control.</li>
+                            <li>Cumplimiento de estándares y normativas técnicas.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Experience 3 -->
+                    <div class="timeline-item relative" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="text-xl font-semibold text-blue-700 dark:text-blue-400">Técnico Aeronáutico –
+                            Aviónica</h3>
+                        <div class="flex items-center mb-2 text-gray-600 dark:text-gray-400">
+                            <i class="fas fa-building mr-2"></i>
+                            <span class="font-medium">Centro de Mantenimiento Aeronáutico – Aviación Militar</span>
+                            <span class="mx-2">|</span>
+                            <i class="far fa-calendar-alt mr-2"></i>
+                            <span>2012 – 2020</span>
+                        </div>
+                        <ul class="list-disc ml-5 text-gray-700 dark:text-gray-300 space-y-1">
+                            <li>Mantenimiento de aeronaves de ala fija y rotatoria.</li>
+                            <li>Diagnóstico y resolución de fallas técnicas.</li>
+                            <li>Trabajo en entornos críticos donde la calidad y la seguridad son prioritarias.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="educacion" class="py-16 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">EDUCACIÓN</h2>
+            <div class="section-divider mx-auto"></div>
+
+            <div class="max-w-4xl mx-auto mt-10 grid gap-6 md:grid-cols-2">
+                <!-- Education 1 -->
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+                    data-aos="fade-up">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4">
+                            <i class="fas fa-graduation-cap text-blue-600 dark:text-blue-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Técnicatura Universitaria en Programación Informática</h3>
+                            <p class="text-gray-600 dark:text-gray-300">UTN – Facultad Regional Buenos Aires</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">2024 – Presente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education 2 -->
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4">
+                            <i class="fas fa-plane text-blue-600 dark:text-blue-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Técnico en Mantenimiento Aeronáutico</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Universidad Militar de Venezuela</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">2007 – 2012</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education 3 -->
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow md:col-span-2"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4">
+                            <i class="fas fa-school text-blue-600 dark:text-blue-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Bachiller en Ciencias</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Liceo "Salvador Córdoba"</p>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">2001 – 2006</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">CERTIFICACIONES</h2>
+            <div class="section-divider mx-auto"></div>
+
+            <div class="max-w-4xl mx-auto mt-10 grid gap-6 md:grid-cols-2" data-aos="fade-up">
+                <!-- Certification 1 -->
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-md p-6 border-l-4 border-blue-500">
+                    <div class="flex items-center">
+                        <div class="mr-4">
+                            <i class="fas fa-certificate text-3xl text-blue-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Salesforce Certified Administrator</h3>
+                            <p class="text-gray-500 dark:text-gray-400">Noviembre 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certification 2 -->
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-md p-6 border-l-4 border-blue-500"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center">
+                        <div class="mr-4">
+                            <i class="fas fa-code text-3xl text-blue-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Desarrollador Web</h3>
+                            <p class="text-gray-500 dark:text-gray-400">Coderhouse - Febrero 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="proyectos" class="py-16 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">PROYECTOS</h2>
+            <div class="section-divider mx-auto"></div>
+
+            <div class="max-w-4xl mx-auto mt-10" data-aos="fade-up">
+                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/3 bg-blue-600 p-6 text-white flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-file-alt text-5xl mb-3"></i>
+                                <h3 class="text-xl font-bold">AeroDocs Hub</h3>
+                                <p class="text-blue-100">En desarrollo</p>
+                            </div>
+                        </div>
+                        <div class="md:w-2/3 p-6">
+                            <h3 class="text-xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Sistema backend para
+                                gestión de documentación técnica aeronáutica</h3>
+                            <div class="mb-4">
+                                <span
+                                    class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded mr-2 mb-2">Java</span>
+                                <span
+                                    class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded mr-2 mb-2">Spring
+                                    Boot</span>
+                                <span
+                                    class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded mr-2 mb-2">APIs
+                                    REST</span>
+                                <span
+                                    class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded mr-2 mb-2">JWT</span>
+                                <span
+                                    class="inline-block bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs px-2 py-1 rounded mr-2 mb-2">Base
+                                    de datos relacional</span>
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                Sistema en desarrollo para la gestión centralizada de documentación técnica aeronáutica.
+                                Incluye autenticación JWT, APIs RESTful para la manipulación de documentos y un sistema
+                                de búsqueda y categorización avanzado.
+                            </p>
+                            <div class="mt-4">
+                                <p class="text-sm text-gray-500 dark:text-gray-400"><i
+                                        class="fas fa-info-circle mr-1"></i> Este proyecto está actualmente en fase de
+                                    desarrollo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-center mb-2">CONTACTO</h2>
+            <div class="section-divider mx-auto"></div>
+
+            <div class="max-w-2xl mx-auto mt-10 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6" data-aos="fade-up">
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <label for="name"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nombre</label>
+                        <input type="text" id="name" name="name"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                            required>
+                    </div>
+
+                    <div>
+                        <label for="email"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                        <input type="email" id="email" name="email"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                            required>
+                    </div>
+
+                    <div>
+                        <label for="message"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mensaje</label>
+                        <textarea id="message" name="message" rows="4"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+                            required></textarea>
+                    </div>
+
+                    <div>
+                        <button type="submit"
+                            class="w-full inline-flex justify-center items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            <span id="submit-text">Enviar mensaje</span>
+                            <span id="loading" class="hidden ml-3">
+                                <div class="loader w-5 h-5 border-2 border-white border-t-transparent rounded-full">
+                                </div>
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-center md:text-left mb-4 md:mb-0">
+                    <h2 class="text-xl font-bold">Alexis Martín Gómez</h2>
+                    <p class="text-gray-400">Java Backend Developer / Salesforce Developer</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="mailto:alexisgomezgnb@gmail.com" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                    <a href="tel:+542323676496" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fas fa-phone-alt text-xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/alexismartingomez" target="_blank"
+                        class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-6 text-center">
+                <p class="text-gray-400 text-sm">&copy; 2025 Alexis Martín Gómez. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="toast fixed top-4 right-4 bg-white dark:bg-gray-700 shadow-lg rounded-lg p-4 max-w-md z-50 flex items-center">
+        <div id="toast-icon" class="mr-3 text-green-500">
+            <i class="fas fa-check-circle text-2xl"></i>
+        </div>
+        <div>
+            <h3 id="toast-title" class="font-medium text-gray-900 dark:text-white">Éxito</h3>
+            <p id="toast-message" class="text-sm text-gray-600 dark:text-gray-300">Mensaje enviado correctamente.</p>
+        </div>
+        <button id="toast-close" class="ml-auto text-gray-400 hover:text-gray-500">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- AOS Animation Library JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <script id="app-script">
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+
+        // Mobile Navigation
+        const hamburgerButton = document.getElementById('hamburger-button');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburgerButton.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = document.querySelectorAll('.nav-links a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Contact Form Handling
+        const contactForm = document.getElementById('contact-form');
+        const submitText = document.getElementById('submit-text');
+        const loading = document.getElementById('loading');
+        const toast = document.getElementById('toast');
+        const toastTitle = document.getElementById('toast-title');
+        const toastMessage = document.getElementById('toast-message');
+        const toastIcon = document.getElementById('toast-icon');
+        const toastClose = document.getElementById('toast-close');
+
+        contactForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // Show loading
+            submitText.textContent = 'Enviando...';
+            loading.classList.remove('hidden');
+
+            // Simulate API call with a delay
+            setTimeout(() => {
+                // Form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+
+                // Log the data for prototyping purposes
+                console.log('Form submitted with:', {
+                    name,
+                    email,
+                    message
+                });
+
+                // Reset form
+                contactForm.reset();
+
+                // Hide loading
+                submitText.textContent = 'Enviar mensaje';
+                loading.classList.add('hidden');
+
+                // Show success toast
+                showToast('Éxito', 'Tu mensaje ha sido enviado. Te responderé a la brevedad.',
+                    'success');
+            }, 1500);
+        });
+
+        function showToast(title, message, type = 'success') {
+            // Set toast content
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            // Set toast icon based on type
+            if (type === 'success') {
+                toastIcon.innerHTML = '<i class="fas fa-check-circle text-2xl"></i>';
+                toastIcon.className = 'mr-3 text-green-500';
+            } else if (type === 'error') {
+                toastIcon.innerHTML = '<i class="fas fa-exclamation-circle text-2xl"></i>';
+                toastIcon.className = 'mr-3 text-red-500';
+            }
+
+            // Show toast
+            toast.classList.add('show');
+
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        // Close toast on button click
+        toastClose.addEventListener('click', () => {
+            toast.classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>
